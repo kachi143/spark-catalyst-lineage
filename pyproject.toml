@@ -1,0 +1,13 @@
+[project]
+name = "spark-catalyst-lineage"
+version = "0.1.0"
+description = "Databricks Spark Catalyst lineage tracker with custom SQL query support"
+requires-python = ">=3.9"
+dependencies = [
+  "pyspark>=3.4.0",
+  "pyyaml>=6.0"
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

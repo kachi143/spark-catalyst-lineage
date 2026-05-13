@@ -1,0 +1,6 @@
+lineage:
+  table: audit.etl_lineage
+  environment: dev
+  capture_raw_plans: true
+  capture_physical_plan: true
+  auto_write_query_results: false

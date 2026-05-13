@@ -1,0 +1,34 @@
+queries:
+  - name: customer_account_join
+    type: sql
+    enabled: true
+    target_table: silver.customer_account
+    write_mode: overwrite
+    tags:
+      domain: customer
+      layer: silver
+      owner: data_engineering
+    sql: |
+      SELECT c.customer_id,
+             c.customer_name,
+             a.account_id,
+             a.account_status
+      FROM bronze.customer_raw c
+      JOIN bronze.account_raw a
+        ON c.customer_id = a.customer_id
+      WHERE c.active_flag = 'Y'
+
+  - name: active_accounts
+    type: sql
+    enabled: true
+    target_table: silver.active_accounts
+    write_mode: append
+    tags:
+      domain: account
+      layer: silver
+    sql: |
+      SELECT account_id,
+             customer_id,
+             account_status
+      FROM bronze.account_raw
+      WHERE account_status = 'ACTIVE'
